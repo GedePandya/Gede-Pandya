@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gede Pandyaa</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- 3D Background -->
+    <div class="bg-3d">
+        <div class="grid-3d" id="grid3d"></div>
+        <div class="orb" style="width: 300px; height: 300px; background: radial-gradient(circle, var(--accent-1), transparent); top: 10%; left: 10%;"></div>
+        <div class="orb" style="width: 400px; height: 400px; background: radial-gradient(circle, var(--accent-2), transparent); top: 60%; right: 10%;"></div>
+        <div class="orb" style="width: 250px; height: 250px; background: radial-gradient(circle, var(--accent-3), transparent); bottom: 10%; left: 30%;"></div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-3d">
+            <div class="loader-face">
+                <i class="fas fa-code"></i>
+            </div>
+            <div class="loader-face">
+                <i class="fas fa-palette"></i>
+            </div>
+            <div class="loader-face">
+                <i class="fas fa-rocket"></i>
+            </div>
+            <div class="loader-face">
+                <i class="fas fa-cube"></i>
+            </div>
+            <div class="loader-face">
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="loader-face">
+                <i class="fas fa-heart"></i>
+            </div>
+        </div>
+        <div class="loader-text">INITIALIZING</div>
+        <div class="loader-dots">
+            <div class="loader-dot"></div>
+            <div class="loader-dot"></div>
+            <div class="loader-dot"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full glass z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Hamburger Menu -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <div class="text-2xl font-bold holographic slide-in-left">Gede Pandya </div>
+            
+            <div class="flex space-x-8">
+                <a href="#about" class="nav-item" style="color: var(--text-primary);">About</a>
+                <a href="#skills" class="nav-item" style="color: var(--text-primary);">Technology</a>
+                <a href="#portfolio" class="nav-item" style="color: var(--text-primary);">Projects</a>
+                <a href="#contact" class="nav-item" style="color: var(--text-primary);">Contact</a>
+            </div>
+            <div class="theme-toggle" id="theme-toggle">
+                <div class="theme-toggle-slider">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="#about" class="nav-item" style="color: var(--text-primary);">About</a>
+        <a href="#skills" class="nav-item" style="color: var(--text-primary);">Technology</a>
+        <a href="#portfolio" class="nav-item" style="color: var(--text-primary);">Projects</a>
+        <a href="#contact" class="nav-item" style="color: var(--text-primary);">Contact</a>
+        <div class="theme-toggle" id="mobile-theme-toggle">
+            <div class="theme-toggle-slider">
+                <i class="fas fa-moon" id="mobile-theme-icon"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute w-96 h-96 rounded-full filter blur-3xl opacity-20 -top-48 -left-48 float" style="background: var(--accent-1);"></div>
+            <div class="absolute w-96 h-96 rounded-full filter blur-3xl opacity-20 -bottom-48 -right-48 float" style="background: var(--accent-2); animation-delay: 1s"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-6">
+            <h1 class="text-6xl md:text-8xl font-bold mb-4 text-3d slide-in-left">
+                <span class="gradient-text glitch" data-text="HELLO!">HELLO!</span>
+            </h1>
+            <h2 class="text-3xl md:text-5xl font-semibold mb-6 slide-in-right neon" style="animation-delay: 0.3s; color: var(--text-primary);">
+                <span class="typing-container">
+                    <span class="typing-text" id="typingText"></span>
+                </span>
+            </h2>
+            <p class="text-xl mb-8 slide-in-up" style="animation-delay: 0.6s; color: var(--text-secondary);">
+                Speliaszed in Websites & WebApps
+            </p>
+            <div class="flex justify-center space-x-4 slide-in-up" style="animation-delay: 0.9s">
+                <button class="glass px-8 py-3 rounded-full hover:scale-105 transition transform glow hover:neon" style="color: var(--text-primary);">
+                    View Projects
+                </button>
+                <button class="glass px-8 py-3 rounded-full hover:scale-105 transition transform hover:neon" style="color: var(--text-primary);">
+                    Contact Me
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-spacing px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="slide-in-left">
+                    <div class="glass p-8 card-3d">
+                        <img src="1.jpg" alt="Profile" class="rounded-full mx-auto mb-6 glow">
+                        <h3 class="text-2xl font-bold mb-4 text-center neon" style="color: var(--text-primary);">About Me</h3>
+                        <p class="leading-relaxed" style="color: var(--text-secondary);">
+                            I'm a passionate frontend developer focused on creating engaging and intuitive user experiences. 
+                            With expertise in modern technologies like React, Vue, and CSS animations, I strive to deliver 
+                            websites that are not only functional but also visually stunning.
+                        </p>
+                        <p class="leading-relaxed mt-4" style="color: var(--text-secondary);">
+                            I'm a student at <strong style="color: var(--accent-1); text-transform: uppercase;">SMKN 2 MATARAM</strong>, majoring in Software Engineering (Rekayasa Perangkat Lunak).I have a 
+                            strong interest in Website and WebApps development, and i'm currently focusing on a mastering JavaScript
+                            and other frontend technologies (JavaScript)
+                        </p>
+                    </div>
+                </div>
+                <div class="space-y-6 slide-in-right">
+                    <div class="glass p-6 card-3d">
+                        <h4 class="text-xl font-bold mb-3" style="color: var(--text-primary);">
+                            <i class="fas fa-graduation-cap mr-2" style="color: var(--accent-1);"></i> Education
+                        </h4>
+                        <p style="color: var(--text-secondary);">at SMKN 2 Mataram, Majoring In Software Engineering</p>
+                    </div>
+                    <div class="glass p-6 card-3d">
+                        <h4 class="text-xl font-bold mb-3" style="color: var(--text-primary);">
+                            <i class="fas fa-briefcase mr-2" style="color: var(--accent-1);"></i> Experience
+                        </h4>
+                        <p style="color: var(--text-secondary);">2+ years in frontend web development</p>
+                    </div>
+                    <div class="glass p-6 card-3d">
+                        <h4 class="text-xl font-bold mb-3" style="color: var(--text-primary);">
+                            <i class="fas fa-heart mr-2" style="color: var(--accent-1);"></i> Passion
+                        </h4>
+                        <p style="color: var(--text-secondary);"> Web Animations, & Performance Optimization</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-spacing px-6" style="background: var(--bg-secondary);">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-5xl font-bold text-center mb-16 gradient-text slide-in-left">My Technology</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <!-- HTML/CSS -->
+                <div class="skill-card glass p-8 text-center card-3d slide-in-left" style="animation-delay: 0.1s">
+                    <i class="fab fa-html5 skill-icon html-icon"></i>
+                    <i class="fab fa-css3-alt skill-icon css-icon" style="position: absolute; margin-left: -1.5rem;"></i>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">HTML/CSS</h3>
+                    <p class="text-sm" style="color: var(--text-tertiary);">Semantic markup & modern styling</p>
+                </div>
+
+                <!-- JavaScript -->
+                <div class="skill-card glass p-8 text-center card-3d slide-in-left" style="animation-delay: 0.2s">
+                    <i class="fab fa-js-square skill-icon js-icon"></i>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">JavaScript</h3>
+                    <p class="text-sm" style="color: var(--text-tertiary);">ES6+ & modern frameworks</p>
+                </div>
+
+                <!-- React -->
+                <div class="skill-card glass p-8 text-center card-3d slide-in-right" style="animation-delay: 0.3s">
+                    <i class="fab fa-react skill-icon react-icon"></i>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">React</h3>
+                    <p class="text-sm" style="color: var(--text-tertiary);">Component-based architecture</p>
+                </div>
+
+                <!-- Vue -->
+                <div class="skill-card glass p-8 text-center card-3d slide-in-right" style="animation-delay: 0.4s">
+                    <i class="fab fa-vuejs skill-icon vue-icon"></i>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">Vue.js</h3>
+                    <p class="text-sm" style="color: var(--text-tertiary);">Progressive framework</p>
+                </div>
+
+                <!-- Node.js -->
+                <div class="skill-card glass p-8 text-center card-3d slide-in-left" style="animation-delay: 0.5s">
+                    <i class="fab fa-node-js skill-icon node-icon"></i>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">Node.js</h3>
+                    <p class="text-sm" style="color: var(--text-tertiary);">Server-side JavaScript</p>
+                </div>
+
+                <!-- UI/UX Design -->
+                <div class="skill-card glass p-8 text-center card-3d slide-in-left" style="animation-delay: 0.6s">
+                    <i class="fas fa-paint-brush skill-icon design-icon"></i>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">UI/UX Design</h3>
+                    <p class="text-sm" style="color: var(--text-tertiary);">User-centered design</p>
+                </div>
+
+                <!-- Responsive Design -->
+                <div class="skill-card glass p-8 text-center card-3d slide-in-right" style="animation-delay: 0.7s">
+                    <i class="fas fa-mobile-alt skill-icon responsive-icon"></i>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">Responsive</h3>
+                    <p class="text-sm" style="color: var(--text-tertiary);">Mobile-first approach</p>
+                </div>
+
+                <!-- Git -->
+                <div class="skill-card glass p-8 text-center card-3d slide-in-right" style="animation-delay: 0.8s">
+                    <i class="fab fa-git-alt skill-icon" style="color: #f05032;"></i>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">Git</h3>
+                    <p class="text-sm" style="color: var(--text-tertiary);">Version control</p>
+                </div>
+
+                <!-- Tailwind CSS -->
+                <div class="skill-card glass p-8 text-center card-3d slide-in-left" style="animation-delay: 0.9s">
+                    <svg class="skill-icon tailwind-icon" width="100" height="80" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.9,0.2,1.6,0.9,2.3,1.6 c1.3,1.3,2.8,2.8,5.4,2.8c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.9-0.2-1.6-0.9-2.3-1.6 C15.101,6.3,13.601,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.9,0.2,1.6,0.9,2.3,1.6 c1.3,1.3,2.8,2.8,5.4,2.8c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.9-0.2-1.6-0.9-2.3-1.6 C9.101,13.5,7.601,12,6.001,12z"/>
+                    </svg>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">Tailwind CSS</h3>
+                    <p class="text-sm" style="color: var(--text-tertiary);">Utility-first CSS framework</p>
+                </div>
+
+                <!-- Bootstrap -->
+                <div class="skill-card glass p-8 text-center card-3d slide-in-right" style="animation-delay: 1s">
+                    <svg class="skill-icon bootstrap-icon" width="64" height="64" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.77 11.24H9.956V8.202h2.152c.71 0 1.27.17 1.677.51.406.34.61.837.61 1.482 0 .645-.204 1.135-.61 1.47-.407.334-.967.5-1.677.576zm.535 1.026c.967 0 1.721.23 2.263.688.541.458.812 1.11.812 1.956 0 .837-.27 1.489-.812 1.957-.542.468-1.296.702-2.263.702H9.956v-5.303h2.35zm-1.575-6.657H7.953v11.338h3.628c1.035 0 1.93-.132 2.687-.396.756-.264 1.38-.638 1.872-1.122.492-.484.858-1.062 1.098-1.734.24-.672.36-1.42.36-2.244 0-.864-.12-1.632-.36-2.304-.24-.672-.606-1.25-1.098-1.734-.492-.484-1.116-.858-1.872-1.122-.756-.264-1.652-.396-2.687-.396z"/>
+                    </svg>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">Bootstrap</h3>
+                    <p class="text-sm" style="color: var(--text-tertiary);">Popular CSS framework</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section-spacing px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-5xl font-bold text-center mb-16 gradient-text slide-in-left">
+                Projects
+                <div class="cube-3d">
+                    <div class="cube-face"></div>
+                    <div class="cube-face"></div>
+                    <div class="cube-face"></div>
+                    <div class="cube-face"></div>
+                    <div class="cube-face"></div>
+                    <div class="cube-face"></div>
+                </div>
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass p-6 card-3d slide-in-left" style="animation-delay: 0.1s">
+                    <img src="https://picsum.photos/seed/project1/400/300" alt="Project 1" class="rounded-lg mb-4 w-full">
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">E-Commerce Platform</h3>
+                    <p class="mb-4" style="color: var(--text-secondary);">Modern e-commerce platform with React and Node.js</p>
+                    <div class="flex space-x-2">
+                        <span class="px-3 py-1 rounded-full text-xs text-white" style="background: var(--accent-1);">React</span>
+                        <span class="px-3 py-1 rounded-full text-xs text-white" style="background: var(--accent-2);">Node.js</span>
+                    </div>
+                </div>
+                
+                <div class="glass p-6 card-3d slide-in-left" style="animation-delay: 0.2s">
+                    <img src="https://picsum.photos/seed/project2/400/300" alt="Project 2" class="rounded-lg mb-4 w-full">
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">Task Management App</h3>
+                    <p class="mb-4" style="color: var(--text-secondary);">Collaborative task management with real-time updates</p>
+                    <div class="flex space-x-2">
+                        <span class="px-3 py-1 rounded-full text-xs text-white" style="background: var(--accent-1);">Vue.js</span>
+                        <span class="px-3 py-1 rounded-full text-xs text-white" style="background: var(--accent-2);">Firebase</span>
+                    </div>
+                </div>
+                
+                <div class="glass p-6 card-3d slide-in-left" style="animation-delay: 0.3s">
+                    <img src="https://picsum.photos/seed/project3/400/300" alt="Project 3" class="rounded-lg mb-4 w-full">
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">Weather Dashboard</h3>
+                    <p class="mb-4" style="color: var(--text-secondary);">Interactive weather dashboard with 3D maps</p>
+                    <div class="flex space-x-2">
+                        <span class="px-3 py-1 rounded-full text-xs text-white" style="background: var(--accent-1);">JavaScript</span>
+                        <span class="px-3 py-1 rounded-full text-xs text-white" style="background: var(--accent-2);">Three.js</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-spacing px-6" style="background: var(--bg-secondary);">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-5xl font-bold text-center mb-16 gradient-text slide-in-left">Get In Touch</h2>
+            <div class="glass p-8 card-3d slide-in-up">
+                <form class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block mb-2" style="color: var(--text-primary);">Name</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-lg focus:outline-none focus:ring-2 transition" style="background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-glass); --tw-ring-color: var(--accent-1);">
+                        </div>
+                        <div>
+                            <label class="block mb-2" style="color: var(--text-primary);">Email</label>
+                            <input type="email" class="w-full px-4 py-3 rounded-lg focus:outline-none focus:ring-2 transition" style="background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-glass); --tw-ring-color: var(--accent-1);">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block mb-2" style="color: var(--text-primary);">Message</label>
+                        <textarea rows="5" class="w-full px-4 py-3 rounded-lg focus:outline-none focus:ring-2 transition" style="background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-glass); --tw-ring-color: var(--accent-1);"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-lg hover:scale-105 transition transform glow" style="background: linear-gradient(to right, var(--accent-1), var(--accent-2)); color: white;">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+            <div class="flex justify-center space-x-6 mt-12">
+                <a href="#" class="text-3xl transition transform hover:scale-110 slide-in-left" style="animation-delay: 0.1s; color: var(--text-tertiary);">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="text-3xl transition transform hover:scale-110 slide-in-left" style="animation-delay: 0.2s; color: var(--text-tertiary);">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="#" class="text-3xl transition transform hover:scale-110 slide-in-left" style="animation-delay: 0.3s; color: var(--text-tertiary);">
+                    <i class="fab fa-dribbble"></i>
+                </a>
+                <a href="#" class="text-3xl transition transform hover:scale-110 slide-in-left" style="animation-delay: 0.4s; color: var(--text-tertiary);">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t" style="border-color: var(--border-glass);">
+        <div class="max-w-7xl mx-auto text-center">
+            <p style="color: var(--text-tertiary);">© 2024 3D Portfolio. Made with <i class="fas fa-heart text-red-500"></i> by <span id="footerName">Gede Pandya</span></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
